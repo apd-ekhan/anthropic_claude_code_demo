@@ -1,0 +1,27 @@
+[project]
+name = "airbnb-price-xgb"
+version = "0.1.0"
+description = "Airbnb log-price XGBoost model (Python port of the legacy R pipeline)"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "numpy>=1.24",
+    "xgboost>=2.0",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+]
+
+# The three modules live as top-level files under src/ (per the migration spec),
+# so they are run directly (`uv run python src/train_xgb.py`) rather than installed
+# as a package. Tell uv not to try to build/install this project as a wheel.
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

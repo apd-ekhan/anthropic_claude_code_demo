@@ -1,0 +1,12 @@
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Trained model artifacts (regenerate with `uv run python src/train_xgb.py`)
+models/
+
+# Generated prediction outputs (the R reference r_validation_predictions.csv is kept)
+outputs/py_predictions.csv
+outputs/predictions.csv

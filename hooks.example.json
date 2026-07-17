@@ -1,0 +1,18 @@
+{
+  "// note": "Copy the \"hooks\" block below into .claude/settings.json (or add it via the /hooks UI). Runs the test suite after every Write/Edit.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && uv run pytest -q tests/",
+            "timeout": 300,
+            "statusMessage": "Running unit tests..."
+          }
+        ]
+      }
+    ]
+  }
+}
